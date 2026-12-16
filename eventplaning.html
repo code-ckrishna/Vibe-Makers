@@ -1,0 +1,875 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Event Studio | Event Planning</title>
+
+    <style>
+        /* BASIC SETTINGS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #252b36;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        :root {
+            --primary: #172b4d;
+            --secondary: #e6a23c;
+            --light: #f4f6fa;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .section {
+            padding: 75px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #777;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        /* BUTTON */
+
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #c88725;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            background:
+            linear-gradient(rgba(15,30,55,0.75),
+            rgba(15,30,55,0.75)),
+            url('https://charmvows.com/wp-content/uploads/2025/06/2_flower-decoration-ideas-for-wedding.webp')
+            center/cover no-repeat;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        /* ABOUT */
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-content img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .about-text h2 {
+            font-size: 30px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* EVENT CATEGORIES */
+
+        .categories {
+            background: var(--light);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-content h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .card-content p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* SERVICES */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-box {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--light);
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .service-box:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .service-box .icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .service-box h3 {
+            margin-bottom: 10px;
+        }
+
+        /* WHY CHOOSE US */
+
+        .why {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .why h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .why-item h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        /* GALLERY */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        /* PRICING */
+
+        .pricing {
+            background: var(--light);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .price-card {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .price-card h3 {
+            color: var(--primary);
+            font-size: 23px;
+        }
+
+        .price {
+            color: var(--secondary);
+            font-size: 28px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .price-card p {
+            margin: 10px 0;
+            color: #666;
+        }
+
+        .price-card .btn {
+            margin-top: 15px;
+        }
+
+        /* BOOKING FORM */
+
+        .booking-form {
+            max-width: 700px;
+            margin: auto;
+            background: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .booking-form button {
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            background: var(--light);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .contact-box {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .contact-box h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #101d32;
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+        }
+
+        footer span {
+            color: var(--secondary);
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 850px) {
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero {
+                min-height: 450px;
+            }
+
+            .card-grid,
+            .services-grid,
+            .why-grid,
+            .gallery-grid,
+            .pricing-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Vibe<span>Makers</span></div>
+
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- HOME SECTION -->
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Make Every Event Special With Vibe Makers</h1>
+
+                <p>
+                    We plan and organize unforgettable events.
+                    From weddings to birthday parties, we make
+                    your special moments memorable.
+                </p>
+
+                <a href="#booking" class="btn">Plan Your Event</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="section" id="about">
+        <div class="container">
+
+            <div class="about-content">
+
+                <img src="https://thumbs.dreamstime.com/b/indian-wedding-stage-indian-wedding-decoration-indian-beautiful-marriage-decoration-flowers-indian-wedding-stage-indian-325706258.jpg?w=992"
+                     alt="Event decoration">
+
+                <div class="about-text">
+                    <h2>About Event</h2>
+
+                    <p>
+                        Eventify is a professional event planning
+                        platform dedicated to making every
+                        celebration special and memorable.
+                    </p>
+
+                    <p>
+                        We provide creative ideas, beautiful
+                        decorations and professional event
+                        management services.
+                    </p>
+
+                    <a href="#services" class="btn">Explore Services</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- EVENT CATEGORIES -->
+
+    <section class="section categories" id="events">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Our Event Categories</h2>
+                <p>We organize different types of special events.</p>
+            </div>
+
+            <div class="card-grid">
+
+                <div class="card">
+                    <img src="https://symphonyevents.com.au/wp-content/uploads/2023/06/30-scaled.jpg"
+                         alt="Wedding">
+                    <div class="card-content">
+                        <h3>Wedding Events</h3>
+                        <p>Make your wedding day beautiful and memorable.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/031/023/700/small_2x/happy-young-boy-having-birthday-party-photo.JPG"
+                         alt="Birthday">
+                    <div class="card-content">
+                        <h3>Birthday Parties</h3>
+                        <p>Celebrate your birthday with amazing decorations.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.stockcake.com/public/3/c/b/3cbbff7f-52c8-4f00-a274-465ecfbe091f_large/corporate-event-gathering-stockcake.jpg"
+                         alt="Corporate">
+                    <div class="card-content">
+                        <h3>Corporate Events</h3>
+                        <p>Professional planning for business events.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://theballoonwala.com/cdn/shop/files/Romantic_Balloon_Decoration_of_Anniversary_Surprise_for_Wife_1.png?v=1781170800&width=1445"
+                         alt="Anniversary">
+                    <div class="card-content">
+                        <h3>Anniversary</h3>
+                        <p>Celebrate your special relationship moments.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SERVICES SECTION -->
+
+    <section class="section" id="services">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Everything you need for a perfect event.</p>
+            </div>
+
+            <div class="services-grid">
+
+                <div class="service-box">
+                    <div class="icon">🎨</div>
+                    <h3>Event Decoration</h3>
+                    <p>Creative and attractive event decoration.</p>
+                </div>
+
+                <div class="service-box">
+                    <div class="icon">🍽️</div>
+                    <h3>Catering Services</h3>
+                    <p>Delicious food and professional catering.</p>
+                </div>
+
+                <div class="service-box">
+                    <div class="icon">📸</div>
+                    <h3>Photography</h3>
+                    <p>Capture your best moments forever.</p>
+                </div>
+
+                <div class="service-box">
+                    <div class="icon">🎵</div>
+                    <h3>Music & DJ</h3>
+                    <p>Enjoy music and entertainment at your event.</p>
+                </div>
+
+                <div class="service-box">
+                    <div class="icon">🏛️</div>
+                    <h3>Venue Selection</h3>
+                    <p>Find the perfect location for your celebration.</p>
+                </div>
+
+                <div class="service-box">
+                    <div class="icon">📋</div>
+                    <h3>Event Management</h3>
+                    <p>Complete event planning and coordination.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+
+    <section class="section why">
+        <div class="container">
+
+            <h2>Why Choose Vibe Makers?</h2>
+
+            <p>We believe every celebration deserves the best planning.</p>
+
+            <div class="why-grid">
+
+                <div class="why-item">
+                    <h3>Creative Ideas</h3>
+                    <p>Unique ideas for every type of event.</p>
+                </div>
+
+                <div class="why-item">
+                    <h3>Affordable Plans</h3>
+                    <p>Quality services according to your budget.</p>
+                </div>
+
+                <div class="why-item">
+                    <h3>Professional Team</h3>
+                    <p>Dedicated planning and event management.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- GALLERY SECTION -->
+
+    <section class="section" id="gallery">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Our Event Gallery</h2>
+                <p>Some beautiful event inspirations.</p>
+            </div>
+
+            <div class="gallery-grid">
+
+                <img src="https://cdn.stillwhite.com/assets/d5/3c/f8/d53cf866b79511eb8f00068d169f9261/1600x.jpg"
+                     alt="Wedding gallery">
+
+                <img src="https://media.licdn.com/dms/image/v2/D4D12AQFlzecZz1Hobg/article-cover_image-shrink_720_1280/B4DaJyE.4cJUAQ-/0/1797210238749?e=2147483647&v=beta&t=IybgkjGPYWe0UgQXcNWyijZw_hkdYs3vKwDSvRZ-w-s"
+                     alt="Event gallery">
+
+                <img src="https://i.pinimg.com/736x/36/e6/8d/36e68d386a0d25522904e1984c19d00a.jpg"
+                     alt="Party gallery">
+
+                <img src="https://skillopaedia.com/wp-content/uploads/2024/06/birthday.png"
+                     alt="Birthday gallery">
+
+                <img src="https://tse3.mm.bing.net/th/id/OIP.aTdZX602bZSxL9jVM4g65QHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+                     alt="Corporate gallery">
+
+                <img src="https://fortunesquareconvention.com/wp-content/uploads/2025/02/stunning-event-decoration-fortune-square-convention-hall-05.jpg"
+                     alt="Decoration gallery">
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PRICING SECTION -->
+
+    <section class="section pricing" id="pricing">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Our Pricing Plans</h2>
+                <p>Choose a plan according to your requirements.</p>
+            </div>
+
+            <div class="pricing-grid">
+
+                <div class="price-card">
+                    <h3>Basic Plan</h3>
+                    <div class="price">₹25,000</div>
+                    <p>Basic Decoration</p>
+                    <p>Small Event Setup</p>
+                    <p>Basic Planning</p>
+                    <a href="#booking" class="btn">Choose Plan</a>
+                </div>
+
+                <div class="price-card">
+                    <h3>Standard Plan</h3>
+                    <div class="price">₹50,000</div>
+                    <p>Premium Decoration</p>
+                    <p>Photography</p>
+                    <p>Event Coordination</p>
+                    <a href="#booking" class="btn">Choose Plan</a>
+                </div>
+
+                <div class="price-card">
+                    <h3>Premium Plan</h3>
+                    <div class="price">₹1,00,000</div>
+                    <p>Luxury Decoration</p>
+                    <p>Photography & Catering</p>
+                    <p>Complete Management</p>
+                    <a href="#booking" class="btn">Choose Plan</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- BOOKING FORM -->
+
+    <section class="section" id="booking">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Book Your Event</h2>
+                <p>Fill in your details to plan your special event.</p>
+            </div>
+
+            <form class="booking-form">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name"
+                           placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Mobile Number</label>
+                    <input type="tel" id="phone"
+                           placeholder="Enter mobile number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="event">Select Event</label>
+                    <select id="event" required>
+                        <option value="">Choose Event</option>
+                        <option>Wedding</option>
+                        <option>Birthday</option>
+                        <option>Corporate</option>
+                        <option>Anniversary</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Event Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Your Budget</label>
+                    <select id="budget">
+                        <option>Below ₹25,000</option>
+                        <option>₹25,000 - ₹50,000</option>
+                        <option>₹50,000 - ₹100,000</option>
+                        <option>Above ₹100,000</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Additional Details</label>
+                    <textarea id="message"
+                              placeholder="Tell us about your event"></textarea>
+                </div>
+
+                <button type="submit" class="btn">
+                    Submit Booking
+                </button>
+
+            </form>
+
+        </div>
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section class="section contact" id="contact">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>We would love to help you plan your next event.</p>
+            </div>
+
+            <div class="contact-grid">
+
+                <div class="contact-box">
+                    <h3>📍 Address</h3>
+                    <p>Indore, Madhya Pradesh, India</p>
+                </div>
+
+                <div class="contact-box">
+                    <h3>📞 Phone</h3>
+                    <p>+91 9876543210q </p>
+                </div>
+
+                <div class="contact-box">
+                    <h3>✉️ Email</h3>
+                    <p>Vibe_Makers.25@gmail.com</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div class="container">
+
+            <h2>Event<span>ify</span></h2>
+
+            <p>
+                Making Every Celebration Special.
+            </p>
+
+            <p>
+                © 2026 Eventify. All Rights Reserved.
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+</html>
